@@ -1,0 +1,4 @@
+*.ed25519
+*.log
+.DS_Store
+node_modules/
