@@ -43,13 +43,13 @@ Sign in to the engineer portal with PIN **2026**. The public site needs no login
 
 ## Deploy to GitHub (SSH)
 
-This repo ships with a generated ed25519 deploy key (see the deploy kit that accompanies this repo — `jettech_ed25519` / `jettech_ed25519.pub`).
+**Live: [github.com/JacobSeatlholo/jettech-solutions](https://github.com/JacobSeatlholo/jettech-solutions)** — branch `main`, pushed with the generated ed25519 deploy key (`jettech_ed25519`, see the deploy kit).
+
+To push further updates from your own machine:
 
 ```bash
-# 1. Add the PUBLIC key (jettech_ed25519.pub) as a Deploy Key on your GitHub repo
-#    GitHub → Repo → Settings → Deploy keys → Add deploy key (allow write access)
-
-# 2. Point SSH at the key
+# 1. The deploy key is already registered on the repo (GitHub → Settings → Deploy keys).
+#    Keep jettech_ed25519 somewhere safe (chmod 600) and point SSH at it:
 cat >> ~/.ssh/config << 'EOF'
 Host github-jts
   HostName github.com
@@ -58,9 +58,11 @@ Host github-jts
   IdentitiesOnly yes
 EOF
 
-# 3. Push
-git remote add origin git@github-jts:YOUR-USER/YOUR-REPO.git
-git push -u origin main
+# 2. Clone and push
+git clone git@github-jts:JacobSeatlholo/jettech-solutions.git
+cd jettech-solutions
+# ...edit, commit...
+git push
 ```
 
 ## Deploy to Vercel
