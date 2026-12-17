@@ -1,5 +1,11 @@
-const CACHE = 'jts-mro-v3';
-const ASSETS = ['./', './index.html', './manifest.webmanifest', './assets/logo.svg', './assets/icon.svg'];
+const CACHE = 'jts-mro-v4';
+const ASSETS = ['./', './index.html', './app.html', './manifest.webmanifest',
+  './assets/logo.svg', './assets/icon.svg',
+  './assets/img/hero_hangar.jpg', './assets/img/banner_dusk.jpg',
+  './assets/img/fleet_challenger.jpg', './assets/img/fleet_gulfstream.jpg',
+  './assets/img/fleet_global.jpg', './assets/img/craft_technician.jpg',
+  './assets/img/craft_engine.jpg', './assets/img/avionics_cockpit.jpg',
+  './assets/img/flight_overhead.jpg', './assets/img/facility_portrait.jpg'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(ASSETS)).then(() => self.skipWaiting()));
 });

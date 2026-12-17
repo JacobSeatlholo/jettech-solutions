@@ -1,11 +1,11 @@
 {
   "name": "Jet Tech Solutions MRO",
   "short_name": "Jet Tech MRO",
-  "description": "Aircraft maintenance platform \u2014 Lanseria International Airport",
+  "description": "Aircraft maintenance platform | Lanseria International Airport",
   "start_url": ".",
   "display": "standalone",
-  "background_color": "#121419",
-  "theme_color": "#282828",
+  "background_color": "#101218",
+  "theme_color": "#14161a",
   "icons": [
     {
       "src": "assets/icon.svg",
