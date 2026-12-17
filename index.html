@@ -154,6 +154,23 @@ footer.site li{list-style:none; padding:.22rem 0}
 .fbase{border-top:1px solid var(--linelight)}
 .fbase .wrap{display:flex; justify-content:space-between; gap:1rem; padding:1.2rem 0; flex-wrap:wrap; font-size:.78rem}
 
+/* roadmap */
+.phases{margin-top:3rem; border-left:2px solid var(--gold); padding-left:0; list-style:none}
+.phase{display:grid; grid-template-columns:200px 1fr; gap:1.4rem; padding:1.15rem 0 1.15rem 1.7rem; border-bottom:1px solid var(--line); position:relative}
+.phase:last-child{border-bottom:none}
+.phase::before{content:''; position:absolute; left:-8px; top:1.75rem; width:12px; height:12px; border-radius:50%; background:var(--gold); border:2px solid #fff; box-shadow:0 0 0 2px var(--gold)}
+.pdate{font-size:.72rem; letter-spacing:.16em; text-transform:uppercase; color:var(--golddeep); padding-top:.4rem}
+.phase .t{font-weight:700; color:var(--ink); font-size:1.02rem}
+.phase .d{font-size:.92rem; color:#4a4d55; margin-top:.35rem; line-height:1.55}
+.ready{display:grid; grid-template-columns:repeat(2,1fr); gap:1rem; margin-top:2.8rem}
+.ready .chip{border:1px solid var(--line); border-radius:3px; padding:1rem 1.2rem; background:var(--paper); font-size:.86rem; line-height:1.5}
+.ready .chip b{display:block; font-size:.72rem; letter-spacing:.14em; text-transform:uppercase; color:var(--golddeep); margin-bottom:.35rem}
+@media (max-width:640px){
+  .phase{grid-template-columns:1fr; gap:.3rem; padding-left:1.2rem}
+  .pdate{padding-top:0}
+  .ready{grid-template-columns:1fr}
+}
+
 /* reveal */
 .rv{opacity:0; transform:translateY(26px); transition:opacity .7s ease, transform .7s ease}
 .rv.in{opacity:1; transform:none}
@@ -206,6 +223,7 @@ footer.site li{list-style:none; padding:.22rem 0}
       <a href="#facility">Facility</a>
       <a href="#platform">Digital Platform</a>
       <a href="#assurance">Assurance</a>
+      <a href="#roadmap">Roadmap</a>
       <a href="#contact">Contact</a>
       <a class="cta" href="app.html">Track Your Aircraft</a>
     </nav>
@@ -412,6 +430,30 @@ footer.site li{list-style:none; padding:.22rem 0}
   </div>
 </section>
 
+<!-- LAUNCH ROADMAP -->
+<section class="block alt" id="roadmap">
+  <div class="wrap">
+    <div class="center rv">
+      <span class="kicker">The Plan</span>
+      <h2 class="serif">The road to launch runs through the regulator</h2>
+      <p class="lede">Jet Tech Solutions is a new venture, and we say so. Our Part 145 application to the South African Civil Aviation Authority leads the critical path: no approval number exists until the regulator grants one, and no commercial work precedes the approval. The February 2027 launch date is a target that moves with the grant, and every phase below carries a completion test, not a hope.</p>
+    </div>
+    <ul class="phases rv">
+      <li class="phase"><div class="pdate">December 2026</div><div><div class="t">Regulatory dossier compilation</div><div class="d">Maintenance organisation exposition, quality system and facilities descriptions completed for submission to the SACAA.</div></div></li>
+      <li class="phase"><div class="pdate">Late December 2026</div><div><div class="t">Part 145 application submitted</div><div class="d">Application lodged with the regulator and acknowledgement received. The approval number will be assigned on grant and published here the same day.</div></div></li>
+      <li class="phase"><div class="pdate">Late Dec 2026 to Jan 2027</div><div><div class="t">Regulatory review and demonstration</div><div class="d">Regulator queries closed; facilities and procedures demonstrated on the airfield.</div></div></li>
+      <li class="phase"><div class="pdate">January 2027</div><div><div class="t">Platform hardening and staff proficiency</div><div class="d">All platform modules exercised without defects; certifying staff proficiency recorded; audit dry run passed.</div></div></li>
+      <li class="phase"><div class="pdate">February 2027</div><div><div class="t">Approval granted and formal launch</div><div class="d">Approval number assigned and published; AOG line live; launch event held.</div></div></li>
+    </ul>
+    <div class="ready rv">
+      <div class="chip"><b>Platform and website</b>In place: the operations platform runs on a clearly labelled demonstration dataset.</div>
+      <div class="chip"><b>Part 145 dossier</b>In preparation: compilation under way for submission before the end of December 2026.</div>
+      <div class="chip"><b>Hangar allocation</b>To be confirmed: negotiation under way on the Lanseria airfield.</div>
+      <div class="chip"><b>AOG desk line</b>To be issued: provisioned and tested before launch, published on launch day.</div>
+    </div>
+  </div>
+</section>
+
 <!-- CONTACT -->
 <section class="block contact" id="contact">
   <div class="wrap">
@@ -467,6 +509,7 @@ footer.site li{list-style:none; padding:.22rem 0}
     <div class="wrap">
       <span>© 2026 Jet Tech Solutions. Pre launch preview: figures in the client portal are demonstration data until formal launch in February 2027.</span>
       <span>Lanseria International Airport · FALA · Gauteng · South Africa</span>
+      <span>Built by Business Hustle</span>
     </div>
   </div>
 </footer>
