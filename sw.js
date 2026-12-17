@@ -1,4 +1,4 @@
-const CACHE = 'jts-mro-v4';
+const CACHE = 'jts-mro-v5';
 const ASSETS = ['./', './index.html', './app.html', './manifest.webmanifest',
   './assets/logo.svg', './assets/icon.svg',
   './assets/img/hero_hangar.jpg', './assets/img/banner_dusk.jpg',

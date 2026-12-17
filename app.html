@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Jet Tech Solutions | Aircraft Maintenance | Lanseria Airport (FALA)</title>
-<meta name="description" content="SACAA approved aircraft maintenance at Lanseria International Airport. Track your aircraft, verify records on the hash chain, 24/7 AOG desk.">
+<meta name="description" content="Aircraft maintenance platform for Lanseria International Airport. Track aircraft, verify records on the hash chain, AOG desk at launch.">
 <meta name="theme-color" content="#282828">
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'%3E%3Crect%20width='64'%20height='64'%20rx='14'%20fill='%23282828'/%3E%3Cpath%20d='M32%2010l16%209v13c0%2011-7%2018-16%2022-9-4-16-11-16-22V19z'%20fill='%23F0A93C'/%3E%3Cpath%20d='M32%2020l3.2%206.6%207.3%201-5.3%205.1%201.3%207.2-6.5-3.4-6.5%203.4%201.3-7.2-5.3-5.1%207.3-1z'%20fill='%23282828'/%3E%3C/svg%3E">
 <link rel="manifest" href="manifest.webmanifest">
@@ -631,10 +631,10 @@ const SEED = {
   company: {
     name: 'Jet Tech Solutions',
     tagline: 'Precision aircraft maintenance, Lanseria International Airport',
-    amo: 'SACAA AMO 145 0217',
-    address: 'Hangar 4, Lanseria International Airport (FALA), Mogale City, Gauteng, South Africa',
+    amo: 'SACAA Part 145 dossier in preparation',
+    address: 'Lanseria International Airport (FALA), Mogale City, Gauteng, South Africa',
     phone: '+27 11 659 2200',
-    aogPhone: '+27 82 555 0119 (24/7 AOG desk)',
+    aogPhone: 'AOG line to be issued (24/7 AOG desk)',
     email: 'ops@jettechsolutions.co.za',
     hours: 'Mon to Fri 07:00 to 18:00 SAST · AOG response 24/7',
     coords: '25°55′46″S 027°55′32″E · Elevation 4,513 ft'
@@ -992,7 +992,7 @@ const SEED = {
   ],
 
   ledgerOps: [
-    { ts: '2026-12-01T08:00:00+02:00', actor: 'System', action: 'LEDGER_INIT', ref: 'GENESIS', details: 'Jet Tech Solutions MRO audit ledger initialised, SACAA AMO 145 0217' },
+    { ts: '2026-12-01T08:00:00+02:00', actor: 'System', action: 'LEDGER_INIT', ref: 'GENESIS', details: 'Jet Tech Solutions MRO audit ledger initialised, demo build' },
     { ts: '2026-12-01T10:14:00+02:00', actor: 'E-06 Kobus Steyn', action: 'PART_RECEIVE', ref: 'P/N MS29513-244 ×20', details: 'Received with FAA 8130-3 #2026-1102, shelf life 24 months from receipt' },
     { ts: '2026-12-01T11:02:00+02:00', actor: 'E-06 Kobus Steyn', action: 'PART_RECEIVE', ref: 'P/N 071-11201 ×5', details: 'Received with FAA 8130-3 #2026-1147' },
     { ts: '2026-12-06T09:30:00+02:00', actor: 'E-03 Annelie van Wyk', action: 'WO_OPEN', ref: 'WO-2026-039', details: 'ZS-MRO nose gear dampener, awaiting part' },
@@ -1299,9 +1299,9 @@ function viewHome() {
   return '<div class="pub theme-light">' +
     pubNav('home') +
     '<section class="hero">' +
-    '<span class="kicker">SACAA approved · ' + esc(c.amo) + '</span>' +
+    '<span class="kicker">SACAA Part 145 pathway · ' + esc(c.amo) + '</span>' +
     '<h1>Precision maintenance for African skies.</h1>' +
-    '<p class="lead">Airframe, engine, avionics and AOG support from Hangar 4, Lanseria International Airport. Every inspection, part and signature is hashed into an immutable audit chain, so you always know exactly what was done, by whom, and when.</p>' +
+    '<p class="lead">Airframe, engine, avionics and AOG support at Lanseria International Airport. Every inspection, part and signature is hashed into an immutable audit chain, so you always know exactly what was done, by whom, and when.</p>' +
     '<div class="hero-cta">' +
     '<a class="btn btn-primary" href="#/lookup">Track my aircraft</a>' +
     '<a class="btn btn-ghost" href="#/portal/dashboard">Engineer portal</a>' +
@@ -1485,7 +1485,7 @@ function printStatement(reg) {
   const wo = a.wo ? WO(a.wo) : null;
   doPrint(
     '<div class="p-head">' +
-    '<div><b style="font-size:16px">JET TECH SOLUTIONS</b><br>SACAA AMO 145 0217 · Hangar 4, Lanseria International Airport (FALA)<br>ops@jettechsolutions.co.za · +27 11 659 2200</div>' +
+    '<div><b style="font-size:16px">JET TECH SOLUTIONS</b><br>SACAA Part 145 dossier in preparation · Lanseria International Airport (FALA)<br>ops@jettechsolutions.co.za · +27 11 659 2200</div>' +
     '<div style="text-align:right"><b>Maintenance Status Statement</b><br>Generated ' + fmtDT(nowISO()) + '<br>Ledger blocks: ' + DB.ledger.length + ' · chain verified</div>' +
     '</div>' +
     '<table><tbody>' +
@@ -1547,7 +1547,7 @@ function sideNav(active) {
     G('Supply Chain') + N('inventory', '▦', 'Parts Inventory') + N('tools', '⚙', 'Tooling &amp; Calibration') + N('aog', '⚠', 'AOG &amp; Procurement', DB.aog && DB.aog.status !== 'closed' ? 1 : '') +
     G('Records') + N('forms', '▤', 'Forms Vault') + N('ledger', '⛓', 'Audit Ledger') + N('logbooks', '📘', 'Logbooks') +
     G('Systems') + N('scanner', '⌗', 'Scan Station') + N('settings', '✳', 'Settings') +
-    '<div class="foot">Offline first · data stored on this device<br>SACAA AMO 145 0217 · demo build</div>' +
+    '<div class="foot">Offline first · data stored on this device<br>SACAA Part 145 dossier in preparation · demo build</div>' +
     '</aside>';
 }
 
@@ -1623,7 +1623,7 @@ function viewDashboard() {
   const K = (v, k, href, cls) => '<a class="kpi ' + (cls || '') + '" href="' + href + '"><div class="v">' + v + '</div><div class="k">' + k + '</div></a>';
 
   return portalShell('dashboard', 'Operations Dashboard',
-    '<div class="page-head"><div><h1>Good day, ' + esc(currentRole()) + '</h1><p class="sub">Hangar 4 · Lanseria (FALA) · ' + DB.labor.week + '</p></div>' +
+    '<div class="page-head"><div><h1>Good day, ' + esc(currentRole()) + '</h1><p class="sub">Lanseria (FALA) · ' + DB.labor.week + '</p></div>' +
     '<div class="head-actions"><button class="btn btn-ghost btn-sm" data-act="goScan">⌗ Scan</button><button class="btn btn-primary btn-sm" data-act="goAog">⚠ AOG desk</button></div></div>' +
     '<div class="grid grid-4 mb">' +
     K(inHangar, 'Aircraft in hangar', '#/portal/hangar') +
