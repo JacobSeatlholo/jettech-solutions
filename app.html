@@ -631,7 +631,7 @@ const SEED = {
   company: {
     name: 'Jet Tech Solutions',
     tagline: 'Precision aircraft maintenance, Lanseria International Airport',
-    amo: 'SACAA AMO 145-0217',
+    amo: 'SACAA AMO 145 0217',
     address: 'Hangar 4, Lanseria International Airport (FALA), Mogale City, Gauteng, South Africa',
     phone: '+27 11 659 2200',
     aogPhone: '+27 82 555 0119 (24/7 AOG desk)',
@@ -992,7 +992,7 @@ const SEED = {
   ],
 
   ledgerOps: [
-    { ts: '2026-12-01T08:00:00+02:00', actor: 'System', action: 'LEDGER_INIT', ref: 'GENESIS', details: 'Jet Tech Solutions MRO audit ledger initialised, SACAA AMO 145-0217' },
+    { ts: '2026-12-01T08:00:00+02:00', actor: 'System', action: 'LEDGER_INIT', ref: 'GENESIS', details: 'Jet Tech Solutions MRO audit ledger initialised, SACAA AMO 145 0217' },
     { ts: '2026-12-01T10:14:00+02:00', actor: 'E-06 Kobus Steyn', action: 'PART_RECEIVE', ref: 'P/N MS29513-244 ×20', details: 'Received with FAA 8130-3 #2026-1102, shelf life 24 months from receipt' },
     { ts: '2026-12-01T11:02:00+02:00', actor: 'E-06 Kobus Steyn', action: 'PART_RECEIVE', ref: 'P/N 071-11201 ×5', details: 'Received with FAA 8130-3 #2026-1147' },
     { ts: '2026-12-06T09:30:00+02:00', actor: 'E-03 Annelie van Wyk', action: 'WO_OPEN', ref: 'WO-2026-039', details: 'ZS-MRO nose gear dampener, awaiting part' },
@@ -1485,7 +1485,7 @@ function printStatement(reg) {
   const wo = a.wo ? WO(a.wo) : null;
   doPrint(
     '<div class="p-head">' +
-    '<div><b style="font-size:16px">JET TECH SOLUTIONS</b><br>SACAA AMO 145-0217 · Hangar 4, Lanseria International Airport (FALA)<br>ops@jettechsolutions.co.za · +27 11 659 2200</div>' +
+    '<div><b style="font-size:16px">JET TECH SOLUTIONS</b><br>SACAA AMO 145 0217 · Hangar 4, Lanseria International Airport (FALA)<br>ops@jettechsolutions.co.za · +27 11 659 2200</div>' +
     '<div style="text-align:right"><b>Maintenance Status Statement</b><br>Generated ' + fmtDT(nowISO()) + '<br>Ledger blocks: ' + DB.ledger.length + ' · chain verified</div>' +
     '</div>' +
     '<table><tbody>' +
@@ -1547,7 +1547,7 @@ function sideNav(active) {
     G('Supply Chain') + N('inventory', '▦', 'Parts Inventory') + N('tools', '⚙', 'Tooling &amp; Calibration') + N('aog', '⚠', 'AOG &amp; Procurement', DB.aog && DB.aog.status !== 'closed' ? 1 : '') +
     G('Records') + N('forms', '▤', 'Forms Vault') + N('ledger', '⛓', 'Audit Ledger') + N('logbooks', '📘', 'Logbooks') +
     G('Systems') + N('scanner', '⌗', 'Scan Station') + N('settings', '✳', 'Settings') +
-    '<div class="foot">Offline first · data stored on this device<br>SACAA AMO 145-0217 · demo build</div>' +
+    '<div class="foot">Offline first · data stored on this device<br>SACAA AMO 145 0217 · demo build</div>' +
     '</aside>';
 }
 
