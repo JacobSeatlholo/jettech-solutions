@@ -3105,7 +3105,7 @@ if (document.readyState !== 'loading') boot();
 
 </script>
 <script>
-if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
+if ('serviceWorker' in navigator && (location.protocol === 'https:' || ['localhost', '127.0.0.1'].indexOf(location.hostname) !== -1)) {
   try { navigator.serviceWorker.register('sw.js'); } catch (e) { /* offline cache unavailable, app still works fully offline */ }
 }
 </script>

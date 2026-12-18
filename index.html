@@ -525,5 +525,10 @@ footer.site li{list-style:none; padding:.22rem 0}
   addEventListener('scroll',function(){var h=document.querySelector('header.site');h.style.boxShadow=scrollY>10?'0 8px 30px rgba(16,18,24,.12)':'none'},{passive:true});
 })();
 </script>
+<script>
+if ('serviceWorker' in navigator && (location.protocol === 'https:' || ['localhost', '127.0.0.1'].indexOf(location.hostname) !== -1)) {
+  try { navigator.serviceWorker.register('sw.js'); } catch (e) { /* offline cache unavailable, site still works online */ }
+}
+</script>
 </body>
 </html>
