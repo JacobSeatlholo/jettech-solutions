@@ -1,4 +1,4 @@
-const CACHE = 'jts-mro-v7';
+const CACHE = 'jts-mro-v8';
 const ASSETS = ['./', './index.html', './app.html', './manifest.webmanifest',
   './assets/logo.svg', './assets/icon.svg',
   './assets/img/hero_hangar.jpg', './assets/img/banner_dusk.jpg',
@@ -17,8 +17,10 @@ self.addEventListener('fetch', e => {
   e.respondWith(
     caches.match(e.request, { ignoreSearch: true }).then(hit => hit ||
       fetch(e.request).then(res => {
-        const copy = res.clone();
-        caches.open(CACHE).then(c => c.put(e.request, copy));
+        if (res && res.status === 200 && !res.redirected) {
+          const copy = res.clone();
+          caches.open(CACHE).then(c => c.put(e.request, copy));
+        }
         return res;
       }).catch(() => caches.match('./index.html'))
     )
